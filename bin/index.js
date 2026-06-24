@@ -42,7 +42,7 @@ const pressEnterToContinue = async () => {
 const showWelcomeBanner = () => {
   console.log(brandGradient(asciiArt));
   console.log(chalk.bold.gray('         Frontend Developer & Creative Coder'));
-  console.log(chalk.green('          ● Available For Work\n'));
+  console.log(chalk.green('         engineer ● developer ● builder\n'));
 };
 
 // Data Structures
@@ -260,18 +260,14 @@ const blogs = [
 // Display Handlers
 const showContactInfo = async () => {
   clearScreen();
-  console.log(brandGradient(boxen(
-    chalk.bold.white('                    CONTACT DETAILS\n\n') +
-    `📧 ${chalk.cyan('Email')}    : ${chalk.white(contactInfo.email)}\n` +
-    `📞 ${chalk.cyan('Phone')}    : ${chalk.white(contactInfo.phone)}\n` +
-    `📍 ${chalk.cyan('Location')} : ${chalk.white(contactInfo.location)}\n\n` +
+  console.log(boxen(
     `🌐 ${chalk.cyan('Website')}  : ${chalk.underline.white(contactInfo.website)}\n` +
     `🔗 ${chalk.cyan('GitHub')}   : ${chalk.underline.white(contactInfo.github)}\n` +
     `🔗 ${chalk.cyan('LinkedIn')} : ${chalk.underline.white(contactInfo.linkedin)}\n` +
-    `🔗 ${chalk.cyan('X (Twtr)')} : ${chalk.underline.white(contactInfo.x)}\n` +
+    `🔗 ${chalk.cyan('X (Twitter)')} : ${chalk.underline.white(contactInfo.x)}\n` +
     `🔗 ${chalk.cyan('Instagram')}: ${chalk.underline.white(contactInfo.instagram)}`,
     { padding: 1, borderStyle: 'round', borderColor: '#00DC82', title: 'Contact Info' }
-  )));
+  ));
 
   const action = await inquirer.prompt([
     {
