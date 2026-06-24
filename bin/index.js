@@ -50,6 +50,7 @@ const contactInfo = {
   email: 'pati.dhrubaraj@gmail.com',
   phone: '+91 9064644809',
   location: 'North Dumdum, Kolkata - 700065',
+  website: 'https://codewithdhruba.in',
   github: 'https://github.com/codewithdhruba01',
   linkedin: 'https://www.linkedin.com/in/dhrubaraj-pati/',
   x: 'https://x.com/codewithdhruba',
@@ -264,6 +265,7 @@ const showContactInfo = async () => {
     `📧 ${chalk.cyan('Email')}    : ${chalk.white(contactInfo.email)}\n` +
     `📞 ${chalk.cyan('Phone')}    : ${chalk.white(contactInfo.phone)}\n` +
     `📍 ${chalk.cyan('Location')} : ${chalk.white(contactInfo.location)}\n\n` +
+    `🌐 ${chalk.cyan('Website')}  : ${chalk.underline.white(contactInfo.website)}\n` +
     `🔗 ${chalk.cyan('GitHub')}   : ${chalk.underline.white(contactInfo.github)}\n` +
     `🔗 ${chalk.cyan('LinkedIn')} : ${chalk.underline.white(contactInfo.linkedin)}\n` +
     `🔗 ${chalk.cyan('X (Twtr)')} : ${chalk.underline.white(contactInfo.x)}\n` +
@@ -278,6 +280,7 @@ const showContactInfo = async () => {
       message: 'Would you like to do anything?',
       choices: [
         { name: '  Send an Email', value: 'email' },
+        { name: '  Open Website in Browser', value: 'website' },
         { name: '  Open LinkedIn in Browser', value: 'linkedin' },
         { name: '  Open GitHub Profile', value: 'github' },
         { name: '  Open Twitter (X)', value: 'x' },
@@ -289,6 +292,10 @@ const showContactInfo = async () => {
   if (action.subaction === 'email') {
     await open(`mailto:${contactInfo.email}`);
     console.log(chalk.green('✔ Opened default mail client!'));
+    await pressEnterToContinue();
+  } else if (action.subaction === 'website') {
+    await open(contactInfo.website);
+    console.log(chalk.green('✔ Opened Website in browser!'));
     await pressEnterToContinue();
   } else if (action.subaction === 'linkedin') {
     await open(contactInfo.linkedin);
@@ -431,27 +438,27 @@ const showGitHubOverview = async () => {
     });
 
     console.log(boxen(
-      `👤 ${chalk.bold.cyan(liveData.name || 'Dhrubaraj Pati')} (${chalk.gray('@' + liveData.login)})\n` +
-      `✍️  ${chalk.italic.white(liveData.bio || 'Frontend Developer')}\n\n` +
-      `📊 ${chalk.bold('Stats Overview:')}\n` +
-      `   • 📁 ${chalk.cyan('Public Repositories')} : ${chalk.bold.yellow(liveData.public_repos)}\n` +
-      `   • 👥 ${chalk.cyan('Followers')}          : ${chalk.bold.yellow(liveData.followers)}\n` +
-      `   • 🤝 ${chalk.cyan('Following')}          : ${chalk.bold.yellow(liveData.following)}\n` +
-      `   • ⭐ ${chalk.cyan('Total Repos Stars')}  : ${chalk.bold.yellow(totalStars)}\n\n` +
-      `🔥 ${chalk.bold('Top Repositories:')}\n` +
+      ` ${chalk.bold.cyan(liveData.name || 'Dhrubaraj Pati')} (${chalk.gray('@' + liveData.login)})\n` +
+      `  ${chalk.italic.white(liveData.bio || 'Frontend Developer')}\n\n` +
+      ` ${chalk.bold('Stats Overview:')}\n` +
+      `   • ${chalk.cyan('Public Repositories')} : ${chalk.bold.yellow(liveData.public_repos)}\n` +
+      `   • ${chalk.cyan('Followers')}          : ${chalk.bold.yellow(liveData.followers)}\n` +
+      `   • ${chalk.cyan('Following')}          : ${chalk.bold.yellow(liveData.following)}\n` +
+      `   • ${chalk.cyan('Total Repos Stars')}  : ${chalk.bold.yellow(totalStars)}\n\n` +
+      ` ${chalk.bold('Top Repositories:')}\n` +
       topReposText,
       { padding: 1, borderStyle: 'round', borderColor: '#00DC82', title: 'Live GitHub Overview' }
     ));
   } else {
     // Offline/Cached fallback
     console.log(boxen(
-      `👤 ${chalk.bold.cyan('Dhrubaraj Pati')} (${chalk.gray('@codewithdhruba01')})\n` +
-      `✍️  ${chalk.italic.white('Frontend Developer | Specializing in building modern, visually appealing, and user-centric web apps.')}\n\n` +
-      `📊 ${chalk.bold('Offline Overview:')}\n` +
-      `   • 📁 ${chalk.cyan('Public Repositories')} : ${chalk.bold.yellow('40+')}\n` +
-      `   • 👥 ${chalk.cyan('Followers')}          : ${chalk.bold.yellow('100+')}\n` +
-      `   • ⭐ ${chalk.cyan('Total Stars')}        : ${chalk.bold.yellow('30+')}\n\n` +
-      `🔥 ${chalk.bold('Featured Repositories:')}\n` +
+      ` ${chalk.bold.cyan('Dhrubaraj Pati')} (${chalk.gray('@codewithdhruba01')})\n` +
+      ` ${chalk.italic.white('Frontend Developer | Specializing in building modern, visually appealing, and user-centric web apps.')}\n\n` +
+      ` ${chalk.bold('Offline Overview:')}\n` +
+      `   • ${chalk.cyan('Public Repositories')} : ${chalk.bold.yellow('40+')}\n` +
+      `   • ${chalk.cyan('Followers')}          : ${chalk.bold.yellow('100+')}\n` +
+      `   • ${chalk.cyan('Total Stars')}        : ${chalk.bold.yellow('30+')}\n\n` +
+      ` ${chalk.bold('Featured Repositories:')}\n` +
       `     1. ${chalk.bold.green('GithubProtools')} (⭐ 12) - Next.js\n` +
       `        Advanced GitHub developer tools: followers tracker, README builder...\n` +
       `     2. ${chalk.bold.green('MultiCalc')} (⭐ 8) - React\n` +
@@ -511,7 +518,7 @@ const showBlogs = async () => {
       `${chalk.bold.green(blog.title)}\n` +
       `${chalk.yellow(blog.date)} | ${chalk.cyan(blog.category)} | ${chalk.gray(blog.readTime)}\n\n` +
       `${chalk.white(blog.summary)}\n\n` +
-      `🔗 ${chalk.cyan('Link')}: ${chalk.underline.white(`https://codewithdhruba.app/blog/${blog.slug}`)}`,
+      `🔗 ${chalk.cyan('Link')}: ${chalk.underline.white(`https://codewithdhruba.in/blog/${blog.slug}`)}`,
       { padding: 1, borderStyle: 'round', borderColor: '#36E4DA', title: 'Blog Post Summary' }
     ));
 
@@ -528,7 +535,7 @@ const showBlogs = async () => {
     ]);
 
     if (subaction.action === 'read') {
-      await open(`https://codewithdhruba.app/blog/${blog.slug}`);
+      await open(`https://codewithdhruba.in/blog/${blog.slug}`);
       console.log(chalk.green('✔ Opened blog in browser!'));
       await new Promise(r => setTimeout(r, 1000));
     }
@@ -538,10 +545,10 @@ const showBlogs = async () => {
 const showTechStack = async () => {
   clearScreen();
   console.log(boxen(
-    `💻 ${chalk.bold.cyan('Languages')}   : TypeScript, JavaScript, Python, PHP, Java, HTML5, CSS3\n\n` +
-    `🎨 ${chalk.bold.cyan('Frontend')}    : React, Next.js, Tailwind CSS, shadcn/ui, Motion, Three.js, Bootstrap\n\n` +
-    `⚙️  ${chalk.bold.cyan('Backend & DB')}: Node.js, Bun, Express.js, FastAPI, MySQL, MongoDB\n\n` +
-    `🛠️  ${chalk.bold.cyan('Tools & OS')}  : Git, Docker, Figma, AWS, Postman, VS Code, Linux, Vercel`,
+    ` ${chalk.bold.cyan('Languages')}   : TypeScript, JavaScript, Python, PHP, Java, HTML5, CSS3\n\n` +
+    ` ${chalk.bold.cyan('Frontend')}    : React, Next.js, Tailwind CSS, shadcn/ui, Motion, Three.js, Bootstrap\n\n` +
+    ` ${chalk.bold.cyan('Backend & DB')}: Node.js, Bun, Express.js, FastAPI, MySQL, MongoDB\n\n` +
+    ` ${chalk.bold.cyan('Tools & OS')}  : Git, Docker, Figma, AWS, Postman, VS Code, Linux, Vercel`,
     { padding: 1, borderStyle: 'round', borderColor: '#0090FF', title: 'Tech Stack', titleAlignment: 'left' }
   ));
 
@@ -551,7 +558,7 @@ const showTechStack = async () => {
 const showEducation = async () => {
   clearScreen();
   console.log(boxen(
-    `🎓 ${chalk.bold.cyan('Bachelors of Computer Application')}\n` +
+    ` ${chalk.bold.cyan('Bachelors of Computer Application')}\n` +
     `   ${chalk.yellow('Swami Vivekananda University (2023 - 2027)')}\n\n` +
     `   Focus areas:\n` +
     `   • Modern Web Technologies & Frontend Architectures\n` +
