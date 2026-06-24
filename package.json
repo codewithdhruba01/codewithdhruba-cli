@@ -1,0 +1,22 @@
+{
+  "name": "codewithdhruba",
+  "version": "1.0.0",
+  "description": "Interactive CLI portfolio of Dhrubaraj Pati (CodeWith Dhruba)",
+  "type": "module",
+  "main": "bin/index.js",
+  "bin": {
+    "codewithdhruba": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js"
+  },
+  "dependencies": {
+    "boxen": "^8.0.1",
+    "chalk": "^5.3.0",
+    "gradient-string": "^3.0.0",
+    "inquirer": "^10.0.0",
+    "open": "^10.1.0",
+    "ora": "^8.0.1",
+    "terminal-link": "^3.0.0"
+  }
+}
