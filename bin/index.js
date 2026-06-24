@@ -41,8 +41,8 @@ const pressEnterToContinue = async () => {
 // Welcome Banner
 const showWelcomeBanner = () => {
   console.log(brandGradient(asciiArt));
-  console.log(chalk.bold.gray('         Frontend Developer & Creative Coder'));
-  console.log(chalk.green('         engineer ● developer ● builder\n'));
+  console.log(chalk.bold.gray('Frontend Developer & Creative Coder'));
+  console.log(chalk.green('engineer ● developer ● builder\n'));
 };
 
 // Data Structures
