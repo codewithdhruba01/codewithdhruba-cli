@@ -11,8 +11,8 @@ An interactive terminal-based portfolio profile for **Dhrubaraj Pati**, built wi
 | |__| (_) | (_| |  __/  \ V  V / | | |_| | | | |_| | | | | |  | |_| |_) | (_| |
  \____\___/ \__,_|\___|   \_/\_/  |_|\__||_| |_|____/|_| |_|_|   \__|_.__/ \__,_|
 
-         Frontend Developer & Creative Coder
-          ● Available For Work
+Frontend Developer & Creative Coder
+engineer • developer • builder
 
 ? What would you like to explore?
 ❯ > Contact Info
